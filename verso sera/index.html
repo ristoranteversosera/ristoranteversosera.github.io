@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="it" lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Ristorante Verso Sera - Cucina Romana a Campo de' Fiori</title>
+  <meta name="description" content="Ristorante Verso Sera a Roma, cucina romana autentica a Campo de' Fiori. Piatti tradizionali, prodotti freschi, ambiente familiare. Prenota ora.">
+
+  <!-- Meta-tag Google (SE usi la verifica via meta tag) -->
+  <!-- <meta name="google-site-verification" content="CODICE GOOGLE"> -->
+
+  <!-- JSON-LD LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Ristorante Verso Sera",
+    "image": "https://ristoranteversosera.it/ENOTECA.png",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Piazza del Biscione, 84",
+      "addressLocality": "Roma",
+      "postalCode": "00186",
+      "addressCountry": "IT"
+    },
+    "telephone": "+39 333 863 2848",
+    "url": "https://ristoranteversosera.it",
+    "servesCuisine": "Cucina romana",
+    "openingHoursSpecification": [{
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday","Tuesday","Wednesday",
+          "Thursday","Friday","Saturday","Sunday"
+        ],
+        "opens": "12:00",
+        "closes": "23:00"
+    }]
+  }
+  </script>
+
+
+    <!-- FONT ELEGANTE (stile tilda) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* NAVBAR */
+        header {
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+            position: relative;
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .logo1 img {
+            height: 55px;
+            width: auto;
+        }
+
+        .navbar-title {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .nav-links.active {
+            display: flex !important;
+            flex-direction: column;
+            background: rgba(0,0,0,0.9);
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 60%;
+            padding: 1rem;
+            border-radius: 0 0 0 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffd6e0;
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .burger div {
+            width: 25px;
+            height: 3px;
+            background: white;
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-family: 'Playfair Display', serif;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            margin-top: 1rem;
+        }
+        .btn {
+            margin-top: 2rem;
+            padding: 1rem 2rem;
+            background: #874c4c;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        /* ABOUT SECTION */
+        .about {
+            padding: 6rem 2rem;
+            background: #f5f5f5;
+        }
+
+        .about-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text-column h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text-column p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .about-images img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s forwards;
+        }
+
+        .about-images img:nth-child(1) { animation-delay: .2s; }
+        .about-images img:nth-child(2) { animation-delay: .35s; }
+        .about-images img:nth-child(3) { animation-delay: .5s; }
+        .about-images img:nth-child(4) { animation-delay: .65s; }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* CONTACT */
+        .contact {
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+        .contact a {
+            color: #874c4c;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #111;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+
+        /* NEW FAMILY SECTION */
+        .family-section {
+            padding: 6rem 2rem;
+            text-align: center;
+            background: #ffffff;
+        }
+
+        .family-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .family-section p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #444;
+            max-width: 900px;
+            margin: 0 auto 3rem auto;
+        }
+
+        .family-images {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .family-map {
+            display: flex;
+            justify-content: center;
+        }
+
+        .orario {
+            width: 30%;
+            height: 420px;
+            object-fit: cover;
+        }
+
+        .family-images img {
+            width: 30%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        @media(max-width: 768px) {
+            .nav-links { display: none; }
+            .burger { display: flex; }
+            .about-wrapper { grid-template-columns: 1fr; }
+            .about-images img { height: 200px; }
+
+            .navbar-title {
+                position: static;
+                transform: none;
+                margin: 0 auto;
+                text-align: center;
+                font-size: 1.3rem;
+            }
+
+            .logo1 img { height: 45px; }
+
+            /* FAMILY SECTION MOBILE */
+            .family-images {
+                flex-direction: column;
+                align-items: center;
+            }
+            .family-images img {
+                width: 80%;
+                height: 230px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <div class="logo1">
+                <img src="logo.png" alt="Logo Verso Sera">
+            </div>
+
+            <div class="navbar-title">Verso Sera</div>
+
+            <ul class="nav-links">
+                <li><a href="#about">Chi Siamo</a></li>
+                <li><a href="#contact">Contatti</a></li>
+                <li><a href="https://qr-codes.io/fSETZV">Leggi il Menu</a></li>
+                <li><a href="capodanno.pdf" target="_blank">Menu Capodanno</a></li>
+            </ul>
+
+            <div class="burger">
+                <div></div><div></div><div></div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="verso1sera.mp4" type="video/mp4">
+        </video>
+
+        <div>
+            <h1>Ristorante Verso Sera</h1>
+            <p>Il cuore della cucina romana autentica.</p><br>
+            <a class="btn" href="https://widget.thefork.com/e5aca824-c3f6-4456-a073-d012ab3ab7e8/homepage/eeedd0dc-7dff-47ee-8105-f8a1f42fb8c8">Prenota</a>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+        <div class="about-wrapper">
+            <div class="about-text-column">
+                <h2>Ristorante Verso Sera</h2>
+                <p>
+                    In Piazza del Biscione 84, splendida piazzetta adiacente a Campo de’ Fiori,
+                    trovate il Ristorante “Verso Sera”, incastonato tra lo splendido affresco della
+                    Madonna del Latte e, sotto, i resti del Teatro di Pompeo.<br><br>
+                    Qui potrete gustare i sapori di Roma antica, la vera cucina romana,
+                    preparata con cura e dedizione.
+                </p>
+            </div>
+            <div class="about-images">
+                <img src="IMG_1477.jpeg" alt="">
+                <img src="IMG_1479.jpeg" alt="">
+                <img src="IMG_1475.jpeg" alt="">
+                <img src="IMG_1473.jpeg" alt="">
+            </div>
+        </div>
+    </section>
+
+    <!-- SECOND HERO -->
+    <section class="hero">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="carbonara.mp4" type="video/mp4">
+        </video>
+        <div>
+            <h1>La tradizione romana è servita!</h1>
+            <p>Scopri i sapori più autentici della cucina romana</p> <br>
+            <a href="https://qr-codes.io/fSETZV" class="btn">Leggi il menu</a>
+        </div>
+    </section>
+
+    <!-- ⭐ NEW FAMILY SECTION ⭐ -->
+    <section class="family-section">
+        <h2>Ristorante Verso Sera<br>"Verso Sera"</h2>
+
+        <p>
+            Il Ristorante "Verso Sera" è un ristorante a conduzione familiare gestito con passione e
+            competenza, in cui si coniuga storia, arte e cucina, ponendo massima attenzione alle esigenze
+            dei clienti, rispettando la tradizione con prodotti a km 0 e sempre di prima qualità.
+            Tutto è fatto in casa da noi, dal nostro appassionato cuoco romano, Daniele.<br><br>
+            Vi aspettiamo!
+        </p>
+
+        <div class="family-images">
+            <img src="IMG_1486.jpeg" alt="">
+            <img src="IMG_1472.jpeg" alt="">
+            <img src="IMG_1474.jpeg" alt="">
+        </div>
+    </section>
+    <!--Mappa e Orario-->
+    <section>
+        <div class="family-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11879.492703214639!2d12.462918427943354!3d41.89558451412049!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132f604f5d9fd14f%3A0xc83c6089d643d8fb!2sRistorante%20Verso%20Sera!5e0!3m2!1sit!2sit!4v1764788757952!5m2!1sit!2sit" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <img class="orario" src="orarioversosera.jpg" alt="">
+        </div>
+    </section>
+
+   <!-- CONTACT -->
+    <section id="contact" class="contact">
+        <h2>Contattaci</h2>
+        <p><a href="https://www.google.com/maps/place/Ristorante+Verso+Sera/@41.895569,12.4731967,17z/data=!3m1!4b1!4m6!3m5!1s0x132f604f5d9fd14f:0xc83c6089d643d8fb!8m2!3d41.895569!4d12.4731967!16s%2Fg%2F1ptwk142p?authuser=2&entry=ttu&g_ep=EgoyMDI1MTEzMC4wIKXMDSoASAFQAw%3D%3D">Piazza del Biscione, 84, 00186 Roma</a></p>
+        <p><a href="tel:+393338632848">tel:+39 333 863 2848</a></p>
+        <p><a href="mailto:versoseraroma@gmail.com?">gmail:versoseraroma@gmail.com</a></p>
+    </section>
+
+    <footer>
+        <p>© 2025 VersoSera. Tutti i diritti riservati.</p>
+    </footer>
+
+    <!-- JS MENU MOBILE -->
+    <script>
+        const burger = document.querySelector('.burger');
+        const nav = document.querySelector('.nav-links');
+        burger.onclick = () => nav.classList.toggle('active');
+    </script>
+
+</body>
+</html>
